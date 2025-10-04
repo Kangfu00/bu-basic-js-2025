@@ -50,6 +50,56 @@
 
     <h2>Your solution for exercise</h2>
 
+    <input id="text_FN" type="text" placeholder="Enter fist name">
+    <input id="text_LN" type="text" placeholder="Enter last name">
+    <input id="button" type="button" value="Add" onclick="add();">
+    <input id="Reset_Input" type="button" value="Reset Input" onclick="resetinput();">
+    <input id="Reset_Table" type="button" value="Reset Table" onclick="resetTable()">
+
+    <table id="myTable" border="1">
+        <thead>
+            <tr>
+                <td>First name</td>
+                <td>Last name</td>
+            </tr>
+        </thead>
+        <thead>
+            <tr>
+                <td>John</td>
+                <td>Smith</td>
+            </tr>
+        </thead>
+    </table>
+    <script>
+        function resetinput(){
+            document.getElementById('text_FN').value='';
+            document.getElementById('text_LN').value='';
+        }
+
+        function add(){
+            let FN = document.getElementById('text_FN').value;
+            let LN = document.getElementById('text_LN').value;
+            let table = document.getElementById("myTable");
+
+            let newRow = table.insertRow();
+            let cell1 = newRow.insertCell(0);
+            let cell2 = newRow.insertCell(1);
+
+            cell1.innerHTML = FN;
+            cell2.innerHTML = LN;
+
+            resetinput();
+        }
+        function resetTable() {
+            let table = document.getElementById("myTable");
+            table.innerHTML = `
+                <tr>
+                    <th>First name</th>
+                    <th>Last name</th>
+                </tr>`;
+        }
+    </script>
+
 </body>
 
 </html>
