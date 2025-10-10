@@ -50,6 +50,46 @@
     <input id="add" type="button" value="Add">
     <input id="Reset_Input" type="button" value="Clear all todos">
 
+    <script>
+  const input = document.getElementById('text_N');
+  const addBtn = document.getElementById('add');
+  const clearBtn = document.getElementById('Reset_Input');
+
+  const ul = document.createElement('ul');
+  ul.id = "todoList";
+  document.body.appendChild(ul);
+
+  addBtn.addEventListener('click', () => {
+    const taskText = input.value.trim();
+    if (taskText === '') return; 
+
+    const li = document.createElement('li');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+
+    const label = document.createElement('label');
+    label.textContent = ' ' + taskText;
+
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) {
+        label.classList.add('completed');
+      } else {
+        label.classList.remove('completed');
+      }
+    });
+
+    li.appendChild(checkbox);
+    li.appendChild(label);
+    ul.appendChild(li);
+
+    input.value = '';
+  });
+
+  clearBtn.addEventListener('click', () => {
+    ul.innerHTML = '';
+  });
+</script>
+
 </body>
 
 </html>
